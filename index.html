@@ -208,14 +208,6 @@
       max-width: 760px;
     }
 
-    .hero-top-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
     .pill {
       display: inline-flex;
       align-items: center;
@@ -227,19 +219,7 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.85rem;
-    }
-
-    .hero-counter-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #FFF5DC;
-      color: var(--ink);
-      border: 2px solid var(--ink);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 0.85rem;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
@@ -701,8 +681,8 @@
         <a href="#termeni-si-conditii">Termeni și condiții</a>
       </nav>
       <div class="header-right">
-        <span class="visit-pill" title="Număr total de vizite pe pagină">
-          👁️ Vizite: <strong id="headerVisitCount">...</strong>
+        <span class="visit-pill" id="visitPill" title="Contor de vizite">
+          👁️ <span id="visitLabel">Vizite:</span> <strong id="headerVisitCount">...</strong>
         </span>
         <a href="#suport-comenzi" class="btn-3d btn-primary">Comandă acum</a>
       </div>
@@ -713,10 +693,7 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container hero-content">
-        <div class="hero-top-meta">
-          <span class="pill">✨ Poveste pentru copii • Tina Stănescu</span>
-          <span class="hero-counter-badge">📊 Vizite reale înregistrate: <strong id="heroVisitCount">se încarcă...</strong></span>
-        </div>
+        <span class="pill">✨ Poveste pentru copii • Tina Stănescu</span>
         <h1>Jderuț și marea căutare</h1>
         <p class="lead">
           Ce faci atunci când cei din jur par să aibă un talent, iar tu încă nu ți-ai găsit unul?
@@ -1028,28 +1005,51 @@
   <script>
     const SUPPORT_WHATSAPP = '40700000000';
     const SUPPORT_EMAIL = 'comenzi@jderut.ro';
-    const COUNTER_NAMESPACE = 'jderutsimareacautare.vercel.app';
+    const COUNTER_NAMESPACE = 'jderutsimareacautare';
     const COUNTER_KEY = 'vizite';
     let currentChannel = 'whatsapp';
 
+    function setVisitDisplay(value, labelText) {
+      const countEl = document.getElementById('headerVisitCount');
+      const labelEl = document.getElementById('visitLabel');
+      if (labelEl && labelText) labelEl.textContent = labelText;
+      if (countEl) {
+        countEl.textContent = typeof value === 'number' ? value.toLocaleString('ro-RO') : String(value);
+      }
+    }
+
     async function loadRealVisitCounter() {
-      const headerEl = document.getElementById('headerVisitCount');
-      const heroEl = document.getElementById('heroVisitCount');
-      try {
-        const res = await fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(COUNTER_KEY)}/up`);
-        if (!res.ok) throw new Error('Network response not ok');
-        const data = await res.json();
-        const count = typeof data.count === 'number' ? data.count : data.value;
-        if (typeof count === 'number') {
-          const formatted = count.toLocaleString('ro-RO');
-          if (headerEl) headerEl.textContent = formatted;
-          if (heroEl) heroEl.textContent = formatted;
-          return;
+      const endpoints = [
+        `https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(COUNTER_KEY)}/up`,
+        `https://api.countapi.xyz/hit/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(COUNTER_KEY)}`
+      ];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { cache: 'no-store' });
+          if (!res.ok) continue;
+          const data = await res.json();
+          const num = typeof data.count === 'number'
+            ? data.count
+            : (typeof data.value === 'number' ? data.value : null);
+          if (typeof num === 'number') {
+            setVisitDisplay(num, 'Vizite:');
+            return;
+          }
+        } catch (_) {
+          // Încearcă următorul endpoint
         }
-        throw new Error('Invalid counter payload');
-      } catch (err) {
-        if (headerEl) headerEl.textContent = 'activ';
-        if (heroEl) heroEl.textContent = 'contor conectat';
+      }
+
+      // Rezervă locală pe dispozitiv dacă API-urile externe sunt blocate/indisponibile
+      try {
+        const storageKey = `jderut_local_visits_${COUNTER_KEY}`;
+        const prev = parseInt(localStorage.getItem(storageKey) || '0', 10);
+        const next = (Number.isNaN(prev) ? 0 : prev) + 1;
+        localStorage.setItem(storageKey, String(next));
+        setVisitDisplay(next, 'Vizite pe dispozitiv:');
+      } catch (_) {
+        setVisitDisplay('1', 'Vizite:');
       }
     }
 
