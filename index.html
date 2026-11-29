@@ -65,7 +65,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(255, 253, 246, 0.94);
+      background: rgba(255, 253, 246, 0.96);
       backdrop-filter: blur(10px);
       border-bottom: 2px solid var(--border);
     }
@@ -74,8 +74,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0;
+      gap: 10px;
+      padding: 10px 0;
       flex-wrap: wrap;
     }
 
@@ -87,19 +87,20 @@
       color: var(--ink);
       font-family: 'Fredoka', sans-serif;
       font-weight: 700;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       border-radius: 12px;
       background: var(--yellow-sun);
       border: 2px solid var(--ink);
       display: grid;
       place-items: center;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       box-shadow: 0 3px 0 var(--ink);
+      flex-shrink: 0;
     }
 
     nav {
@@ -129,12 +130,12 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 20px;
+      padding: 11px 18px;
       border-radius: 14px;
       border: 2px solid var(--ink);
       font-family: 'Fredoka', sans-serif;
       font-weight: 600;
-      font-size: 1rem;
+      font-size: 0.98rem;
       text-decoration: none;
       cursor: pointer;
       transition: transform 0.1s ease, box-shadow 0.1s ease;
@@ -177,7 +178,7 @@
 
     /* Hero */
     .hero {
-      padding: 44px 0 56px;
+      padding: 40px 0 52px;
       background: radial-gradient(circle at top right, #E0F7FA 0%, transparent 45%),
                   radial-gradient(circle at bottom left, #FFF3C4 0%, transparent 50%);
     }
@@ -254,15 +255,18 @@
       overflow: hidden;
       border: 3px solid var(--ink);
       box-shadow: 10px 10px 0 var(--yellow-sun);
-      background: #fff;
+      background: #E9EFE2;
       position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .cover-frame img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: right center;
+      object-fit: contain;
+      object-position: center;
       display: block;
     }
 
@@ -275,13 +279,13 @@
 
     /* Sections */
     section {
-      padding: 56px 0;
+      padding: 52px 0;
     }
 
     .section-head {
       text-align: center;
       max-width: 680px;
-      margin: 0 auto 36px;
+      margin: 0 auto 32px;
     }
 
     .section-head h2 {
@@ -387,6 +391,13 @@
       overflow: hidden;
       border: 2px solid var(--ink);
       background: var(--bg-warm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .product-thumb.book-thumb {
+      background: #E9EFE2;
     }
 
     .product-thumb img {
@@ -396,8 +407,9 @@
       display: block;
     }
 
-    .product-thumb img.cover-focus {
-      object-position: right center;
+    .product-thumb img.cover-full {
+      object-fit: contain;
+      object-position: center;
     }
 
     .keychain-preview {
@@ -666,6 +678,15 @@
       nav {
         display: none;
       }
+
+      .brand {
+        font-size: 0.98rem;
+      }
+
+      .btn-3d {
+        padding: 9px 14px;
+        font-size: 0.9rem;
+      }
     }
   </style>
 </head>
@@ -789,8 +810,8 @@
           <!-- Product 1: Book -->
           <article class="product-card">
             <div>
-              <div class="product-thumb">
-                <img class="cover-focus" src="Screenshot_20261129_221036_Facebook.jpg" alt="Cartea ilustrată Jderuț și marea căutare" />
+              <div class="product-thumb book-thumb">
+                <img class="cover-full" src="Screenshot_20261129_221036_Facebook.jpg" alt="Cartea ilustrată Jderuț și marea căutare" />
               </div>
               <h3 class="product-title" style="margin-top: 14px;">Cartea „Jderuț și marea căutare”</h3>
               <p class="product-desc">
