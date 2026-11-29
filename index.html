@@ -258,11 +258,11 @@
       position: relative;
     }
 
-    .cover-frame img,
-    .cover-frame canvas {
+    .cover-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: right center;
       display: block;
     }
 
@@ -389,12 +389,15 @@
       background: var(--bg-warm);
     }
 
-    .product-thumb img,
-    .product-thumb canvas {
+    .product-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    .product-thumb img.cover-focus {
+      object-position: right center;
     }
 
     .keychain-preview {
@@ -708,7 +711,7 @@
 
         <div class="cover-stage">
           <div class="cover-frame">
-            <canvas id="heroCoverCanvas" width="800" height="800" aria-label="Coperta cărții Jderuț și marea căutare"></canvas>
+            <img src="Screenshot_20261129_221036_Facebook.jpg" alt="Coperta cărții Jderuț și marea căutare — Tina Stănescu" />
           </div>
           <p class="cover-caption">Coperta cărții „Jderuț și marea căutare” — Tina Stănescu</p>
         </div>
@@ -787,7 +790,7 @@
           <article class="product-card">
             <div>
               <div class="product-thumb">
-                <canvas id="productBookCanvas" width="800" height="600" aria-label="Cartea ilustrată Jderuț și marea căutare"></canvas>
+                <img class="cover-focus" src="Screenshot_20261129_221036_Facebook.jpg" alt="Cartea ilustrată Jderuț și marea căutare" />
               </div>
               <h3 class="product-title" style="margin-top: 14px;">Cartea „Jderuț și marea căutare”</h3>
               <p class="product-desc">
@@ -1010,29 +1013,6 @@
     const SUPPORT_EMAIL = 'comenzi@jderut.ro';
     let currentChannel = 'whatsapp';
 
-    // Crop only the book cover from IMG-20261106-WA0006_2.jpg onto target canvases
-    function renderBookCoverCropped() {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.onload = () => {
-        const canvases = [
-          document.getElementById('heroCoverCanvas'),
-          document.getElementById('productBookCanvas')
-        ];
-        const sx = img.width * 0.14;
-        const sy = img.height * 0.48;
-        const sSize = Math.min(img.width * 0.62, img.height * 0.36);
-
-        canvases.forEach((canvas) => {
-          if (!canvas) return;
-          const ctx = canvas.getContext('2d');
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          ctx.drawImage(img, sx, sy, sSize, sSize, 0, 0, canvas.width, canvas.height);
-        });
-      };
-      img.src = 'IMG-20261106-WA0006_2.jpg';
-    }
-
     function switchTab(channel) {
       currentChannel = channel;
       const tabWa = document.getElementById('tabWhatsapp');
@@ -1113,7 +1093,6 @@
       });
     }
 
-    renderBookCoverCropped();
     syncOrderMessage();
   </script>
 </body>
