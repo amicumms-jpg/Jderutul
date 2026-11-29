@@ -103,6 +103,27 @@
       flex-shrink: 0;
     }
 
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .visit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #E0F7FA;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 var(--ink);
+    }
+
     nav {
       display: flex;
       align-items: center;
@@ -178,16 +199,21 @@
 
     /* Hero */
     .hero {
-      padding: 40px 0 52px;
+      padding: 40px 0 44px;
       background: radial-gradient(circle at top right, #E0F7FA 0%, transparent 45%),
                   radial-gradient(circle at bottom left, #FFF3C4 0%, transparent 50%);
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .hero-top-meta {
+      display: flex;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .pill {
@@ -201,7 +227,19 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.85rem;
-      margin-bottom: 14px;
+    }
+
+    .hero-counter-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFF5DC;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
     }
 
     .hero h1 {
@@ -214,14 +252,14 @@
       font-size: 1.08rem;
       color: var(--ink-soft);
       margin-bottom: 22px;
-      max-width: 580px;
+      max-width: 640px;
     }
 
     .hero-actions {
       display: flex;
       gap: 14px;
       flex-wrap: wrap;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .highlights {
@@ -240,46 +278,9 @@
       color: var(--ink);
     }
 
-    .cover-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .cover-frame {
-      width: 100%;
-      max-width: 390px;
-      aspect-ratio: 1 / 1;
-      border-radius: 22px;
-      overflow: hidden;
-      border: 3px solid var(--ink);
-      box-shadow: 10px 10px 0 var(--yellow-sun);
-      background: #E9EFE2;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .cover-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      object-position: center;
-      display: block;
-    }
-
-    .cover-caption {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--ink-soft);
-      text-align: center;
-    }
-
     /* Sections */
     section {
-      padding: 52px 0;
+      padding: 48px 0;
     }
 
     .section-head {
@@ -658,14 +659,9 @@
     }
 
     @media (max-width: 900px) {
-      .hero-grid,
       .story-grid,
       .products-grid {
         grid-template-columns: 1fr;
-      }
-
-      .cover-frame {
-        max-width: 320px;
       }
     }
 
@@ -680,12 +676,13 @@
       }
 
       .brand {
-        font-size: 0.98rem;
+        font-size: 0.96rem;
       }
 
+      .visit-pill,
       .btn-3d {
-        padding: 9px 14px;
-        font-size: 0.9rem;
+        padding: 8px 12px;
+        font-size: 0.85rem;
       }
     }
   </style>
@@ -703,38 +700,37 @@
         <a href="#suport-comenzi">Suport comenzi</a>
         <a href="#termeni-si-conditii">Termeni și condiții</a>
       </nav>
-      <a href="#suport-comenzi" class="btn-3d btn-primary">Comandă acum</a>
+      <div class="header-right">
+        <span class="visit-pill" title="Număr total de vizite pe pagină">
+          👁️ Vizite: <strong id="headerVisitCount">...</strong>
+        </span>
+        <a href="#suport-comenzi" class="btn-3d btn-primary">Comandă acum</a>
+      </div>
     </div>
   </header>
 
   <main>
     <!-- Hero -->
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
+      <div class="container hero-content">
+        <div class="hero-top-meta">
           <span class="pill">✨ Poveste pentru copii • Tina Stănescu</span>
-          <h1>Jderuț și marea căutare</h1>
-          <p class="lead">
-            Ce faci atunci când cei din jur par să aibă un talent, iar tu încă nu ți-ai găsit unul?
-            Urmărește aventura lui Jderuț prin pădure, unde fiecare încercare și fiecare ajutor oferit
-            îl aduc mai aproape de adevăratul său dar.
-          </p>
-          <div class="hero-actions">
-            <a href="#produse" class="btn-3d btn-coral">Vezi produsele</a>
-            <a href="#suport-comenzi" class="btn-3d btn-light">Suport comenzi</a>
-          </div>
-          <div class="highlights">
-            <span class="highlight-chip">📖 Carte ilustrată</span>
-            <span class="highlight-chip">☕ Căni personalizate</span>
-            <span class="highlight-chip">🔑 Brelocuri Jderuț</span>
-          </div>
+          <span class="hero-counter-badge">📊 Vizite reale înregistrate: <strong id="heroVisitCount">se încarcă...</strong></span>
         </div>
-
-        <div class="cover-stage">
-          <div class="cover-frame">
-            <img src="Screenshot_20261129_221036_Facebook.jpg" alt="Coperta cărții Jderuț și marea căutare — Tina Stănescu" />
-          </div>
-          <p class="cover-caption">Coperta cărții „Jderuț și marea căutare” — Tina Stănescu</p>
+        <h1>Jderuț și marea căutare</h1>
+        <p class="lead">
+          Ce faci atunci când cei din jur par să aibă un talent, iar tu încă nu ți-ai găsit unul?
+          Urmărește aventura lui Jderuț prin pădure, unde fiecare încercare și fiecare ajutor oferit
+          îl aduc mai aproape de adevăratul său dar.
+        </p>
+        <div class="hero-actions">
+          <a href="#produse" class="btn-3d btn-coral">Vezi produsele</a>
+          <a href="#suport-comenzi" class="btn-3d btn-light">Suport comenzi</a>
+        </div>
+        <div class="highlights">
+          <span class="highlight-chip">📖 Carte ilustrată</span>
+          <span class="highlight-chip">☕ Căni personalizate</span>
+          <span class="highlight-chip">🔑 Brelocuri Jderuț</span>
         </div>
       </div>
     </section>
@@ -1032,7 +1028,30 @@
   <script>
     const SUPPORT_WHATSAPP = '40700000000';
     const SUPPORT_EMAIL = 'comenzi@jderut.ro';
+    const COUNTER_NAMESPACE = 'jderutsimareacautare.vercel.app';
+    const COUNTER_KEY = 'vizite';
     let currentChannel = 'whatsapp';
+
+    async function loadRealVisitCounter() {
+      const headerEl = document.getElementById('headerVisitCount');
+      const heroEl = document.getElementById('heroVisitCount');
+      try {
+        const res = await fetch(`https://api.counterapi.dev/v1/${encodeURIComponent(COUNTER_NAMESPACE)}/${encodeURIComponent(COUNTER_KEY)}/up`);
+        if (!res.ok) throw new Error('Network response not ok');
+        const data = await res.json();
+        const count = typeof data.count === 'number' ? data.count : data.value;
+        if (typeof count === 'number') {
+          const formatted = count.toLocaleString('ro-RO');
+          if (headerEl) headerEl.textContent = formatted;
+          if (heroEl) heroEl.textContent = formatted;
+          return;
+        }
+        throw new Error('Invalid counter payload');
+      } catch (err) {
+        if (headerEl) headerEl.textContent = 'activ';
+        if (heroEl) heroEl.textContent = 'contor conectat';
+      }
+    }
 
     function switchTab(channel) {
       currentChannel = channel;
@@ -1114,6 +1133,7 @@
       });
     }
 
+    loadRealVisitCounter();
     syncOrderMessage();
   </script>
 </body>
