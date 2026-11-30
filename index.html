@@ -509,7 +509,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
     }
 
     .tab-btn {
@@ -529,6 +529,22 @@
     .tab-btn.active {
       background: var(--yellow-sun);
       transform: translateY(-2px);
+    }
+
+    .email-note {
+      background: #E0F7FA;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      color: var(--ink);
+    }
+
+    .email-note a {
+      color: var(--green-forest);
+      font-weight: 800;
     }
 
     .form-grid {
@@ -822,7 +838,7 @@
             </div>
           </article>
 
-          <!-- Product 2: Mug with Jderuț only -->
+          <!-- Product 2: Mug with Jderuț -->
           <article class="product-card">
             <div>
               <div class="product-thumb">
@@ -831,7 +847,7 @@
               <span class="design-badge">🐾 Personalizată doar cu Jderuț</span>
               <h3 class="product-title">Cană „Jderuț”</h3>
               <p class="product-desc">
-                Cană cu ilustrația personajului Jderuț (model standard cu Jderuț, fără nume propriu).
+                Cană cu ilustrația personajului Jderuț.
               </p>
             </div>
             <div class="price-row">
@@ -923,12 +939,16 @@
             </button>
           </div>
 
+          <div class="email-note">
+            ✉️ Email pentru comenzi: <a href="mailto:tinavbadea@gmail.com">tinavbadea@gmail.com</a>
+          </div>
+
           <div class="form-grid">
             <div class="field">
               <label for="orderProduct">Produsul dorit</label>
               <select id="orderProduct" onchange="syncOrderMessage()">
                 <option value="Cartea „Jderuț și marea căutare” + Fișe de colorat CADOU (38 lei)">Cartea „Jderuț și marea căutare” + Fișe de colorat CADOU — 38 lei</option>
-                <option value="Cană „Jderuț” (29,90 lei)">Cană „Jderuț” (doar cu Jderuț) — 29,90 lei</option>
+                <option value="Cană „Jderuț” (29,90 lei)">Cană „Jderuț” — 29,90 lei</option>
               </select>
             </div>
 
@@ -997,7 +1017,7 @@
               <p>
                 Prin intermediul acestei pagini sunt prezentate cartea pentru copii „Jderuț și marea căutare”
                 (autoare Tina Stănescu, preț 38 lei), însoțită de fișe de colorat oferite cadou la achiziția
-                cărții, precum și cana cu modelul „Jderuț” (preț 29,90 lei, fără nume propriu).
+                cărții, precum și cana personalizată doar cu „Jderuț” (preț 29,90 lei).
               </p>
             </div>
 
@@ -1005,8 +1025,9 @@
               <h3>2. Comenzi și suport clienți</h3>
               <p>
                 Solicitările și detaliile de comandă se transmit prin canalele dedicate din secțiunea
-                „Suport pentru comenzi” (WhatsApp sau Email). Confirmarea disponibilității, a costurilor de
-                livrare și a termenului de expediere se realizează direct prin mesaj de confirmare.
+                „Suport pentru comenzi” (WhatsApp sau Email la <strong>tinavbadea@gmail.com</strong>).
+                Confirmarea disponibilității, a costurilor de livrare și a termenului de expediere se realizează
+                direct prin mesaj de confirmare.
               </p>
             </div>
 
@@ -1025,7 +1046,7 @@
 
   <footer>
     <div class="container">
-      <p><strong>Jderuț și marea căutare</strong> — Tina Stănescu • Toate drepturile rezervate. Copiatul și plagiatul sunt strict interzise.</p>
+      <p><strong>Jderuț și marea căutare</strong> — Tina Stănescu • Contact comenzi: <a href="mailto:tinavbadea@gmail.com">tinavbadea@gmail.com</a> • Toate drepturile rezervate. Copiatul și plagiatul sunt strict interzise.</p>
       <div class="footer-links">
         <a href="#poveste">Despre carte</a>
         <a href="#produse">Produse</a>
@@ -1038,7 +1059,7 @@
 
   <script>
     const SUPPORT_WHATSAPP = '40700000000';
-    const SUPPORT_EMAIL = 'comenzi@jderut.ro';
+    const SUPPORT_EMAIL = 'tinavbadea@gmail.com';
     const COUNTER_NAMESPACE = 'jderutsimareacautare';
     const COUNTER_KEY = 'vizite';
     let currentChannel = 'whatsapp';
