@@ -17,6 +17,7 @@
       --teal-stream: #0096C7;
       --yellow-sun: #FFB703;
       --coral-fun: #FF6B6B;
+      --insta-pink: #E1306C;
       --ink: #1F2933;
       --ink-soft: #4B5563;
       --card-bg: #FFFFFF;
@@ -181,6 +182,12 @@
 
     .btn-green {
       background: var(--green-meadow);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--ink);
+    }
+
+    .btn-insta {
+      background: var(--insta-pink);
       color: #fff;
       box-shadow: 0 5px 0 var(--ink);
     }
@@ -531,7 +538,7 @@
       transform: translateY(-2px);
     }
 
-    .email-note {
+    .channel-note {
       background: #E0F7FA;
       border: 2px solid var(--ink);
       border-radius: 12px;
@@ -542,7 +549,7 @@
       color: var(--ink);
     }
 
-    .email-note a {
+    .channel-note a {
       color: var(--green-forest);
       font-weight: 800;
     }
@@ -905,13 +912,13 @@
       </div>
     </section>
 
-    <!-- Order Support Tabs (WhatsApp & Email) -->
+    <!-- Order Support Tabs (Instagram & Email) -->
     <section id="suport-comenzi">
       <div class="container">
         <div class="section-head">
           <h2>Suport pentru comenzi</h2>
           <p>
-            Plasează sau întreabă despre comanda ta direct prin tab-ul de <strong>WhatsApp</strong> sau <strong>Email</strong>.
+            Plasează sau întreabă despre comanda ta direct prin <strong>Instagram</strong> sau <strong>Email</strong>.
           </p>
         </div>
 
@@ -919,13 +926,13 @@
           <div class="tabs-bar" role="tablist" aria-label="Canal de suport comenzi">
             <button
               type="button"
-              id="tabWhatsapp"
+              id="tabInstagram"
               class="tab-btn active"
               role="tab"
               aria-selected="true"
-              onclick="switchTab('whatsapp')"
+              onclick="switchTab('instagram')"
             >
-              💬 Suport WhatsApp
+              📸 Suport Instagram
             </button>
             <button
               type="button"
@@ -939,8 +946,8 @@
             </button>
           </div>
 
-          <div class="email-note">
-            ✉️ Email pentru comenzi: <a href="mailto:tinavbadea@gmail.com">tinavbadea@gmail.com</a>
+          <div class="channel-note" id="channelNote">
+            📸 Instagram comenzi: <a href="https://www.instagram.com/tina.stanescu?avpt=MW10dWNkYjJnYzJwbQ==" target="_blank" rel="noopener noreferrer">@tina.stanescu</a> • Email: <a href="mailto:tinavbadea@gmail.com">tinavbadea@gmail.com</a>
           </div>
 
           <div class="form-grid">
@@ -976,8 +983,8 @@
           <div id="messagePreview" class="message-preview" aria-live="polite"></div>
 
           <div class="support-actions">
-            <a id="sendChannelBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-3d btn-green">
-              Trimite pe WhatsApp
+            <a id="sendChannelBtn" href="https://www.instagram.com/tina.stanescu?avpt=MW10dWNkYjJnYzJwbQ==" target="_blank" rel="noopener noreferrer" class="btn-3d btn-insta" onclick="handleChannelClick()">
+              📸 Trimite mesaj pe Instagram
             </a>
             <button type="button" class="btn-3d btn-light" onclick="copyOrderMessage()">
               Copiază mesajul
@@ -1025,9 +1032,9 @@
               <h3>2. Comenzi și suport clienți</h3>
               <p>
                 Solicitările și detaliile de comandă se transmit prin canalele dedicate din secțiunea
-                „Suport pentru comenzi” (WhatsApp sau Email la <strong>tinavbadea@gmail.com</strong>).
-                Confirmarea disponibilității, a costurilor de livrare și a termenului de expediere se realizează
-                direct prin mesaj de confirmare.
+                „Suport pentru comenzi” (Instagram la <strong>@tina.stanescu</strong> sau Email la
+                <strong>tinavbadea@gmail.com</strong>). Confirmarea disponibilității, a costurilor de livrare
+                și a termenului de expediere se realizează direct prin mesaj de confirmare.
               </p>
             </div>
 
@@ -1046,7 +1053,7 @@
 
   <footer>
     <div class="container">
-      <p><strong>Jderuț și marea căutare</strong> — Tina Stănescu • Contact comenzi: <a href="mailto:tinavbadea@gmail.com">tinavbadea@gmail.com</a> • Toate drepturile rezervate. Copiatul și plagiatul sunt strict interzise.</p>
+      <p><strong>Jderuț și marea căutare</strong> — Tina Stănescu • Instagram: <a href="https://www.instagram.com/tina.stanescu?avpt=MW10dWNkYjJnYzJwbQ==" target="_blank" rel="noopener noreferrer">@tina.stanescu</a> • Email: <a href="mailto:tinavbadea@gmail.com">tinavbadea@gmail.com</a> • Toate drepturile rezervate. Copiatul și plagiatul sunt strict interzise.</p>
       <div class="footer-links">
         <a href="#poveste">Despre carte</a>
         <a href="#produse">Produse</a>
@@ -1058,11 +1065,11 @@
   </footer>
 
   <script>
-    const SUPPORT_WHATSAPP = '40700000000';
+    const SUPPORT_INSTAGRAM_URL = 'https://www.instagram.com/tina.stanescu?avpt=MW10dWNkYjJnYzJwbQ==';
     const SUPPORT_EMAIL = 'tinavbadea@gmail.com';
     const COUNTER_NAMESPACE = 'jderutsimareacautare';
     const COUNTER_KEY = 'vizite';
-    let currentChannel = 'whatsapp';
+    let currentChannel = 'instagram';
 
     function setVisitDisplay(value, labelText) {
       const countEl = document.getElementById('headerVisitCount');
@@ -1109,22 +1116,22 @@
 
     function switchTab(channel) {
       currentChannel = channel;
-      const tabWa = document.getElementById('tabWhatsapp');
+      const tabIg = document.getElementById('tabInstagram');
       const tabEm = document.getElementById('tabEmail');
       const sendBtn = document.getElementById('sendChannelBtn');
 
-      if (channel === 'whatsapp') {
-        tabWa.classList.add('active');
-        tabWa.setAttribute('aria-selected', 'true');
+      if (channel === 'instagram') {
+        tabIg.classList.add('active');
+        tabIg.setAttribute('aria-selected', 'true');
         tabEm.classList.remove('active');
         tabEm.setAttribute('aria-selected', 'false');
-        sendBtn.textContent = '💬 Trimite pe WhatsApp';
-        sendBtn.className = 'btn-3d btn-green';
+        sendBtn.textContent = '📸 Trimite mesaj pe Instagram';
+        sendBtn.className = 'btn-3d btn-insta';
       } else {
         tabEm.classList.add('active');
         tabEm.setAttribute('aria-selected', 'true');
-        tabWa.classList.remove('active');
-        tabWa.setAttribute('aria-selected', 'false');
+        tabIg.classList.remove('active');
+        tabIg.setAttribute('aria-selected', 'false');
         sendBtn.textContent = '✉️ Trimite pe Email';
         sendBtn.className = 'btn-3d btn-teal';
       }
@@ -1162,11 +1169,23 @@
       const sendBtn = document.getElementById('sendChannelBtn');
       const encoded = encodeURIComponent(text);
 
-      if (currentChannel === 'whatsapp') {
-        sendBtn.href = `https://wa.me/${SUPPORT_WHATSAPP}?text=${encoded}`;
+      if (currentChannel === 'instagram') {
+        sendBtn.href = SUPPORT_INSTAGRAM_URL;
       } else {
         const subject = encodeURIComponent('Comandă / Suport - Jderuț și marea căutare');
         sendBtn.href = `mailto:${SUPPORT_EMAIL}?subject=${subject}&body=${encoded}`;
+      }
+    }
+
+    function handleChannelClick() {
+      if (currentChannel === 'instagram') {
+        const text = buildOrderMessage();
+        const feedback = document.getElementById('copyFeedback');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            feedback.textContent = 'Mesajul a fost copiat! Dă Paste în mesaj pe Instagram.';
+          }).catch(() => {});
+        }
       }
     }
 
