@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jderuț și marea căutare — Carte pentru copii, Căni personalizate & Brelocuri</title>
+  <title>Jderuț și marea căutare — Carte pentru copii & Căni cu Jderuț</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -356,15 +356,17 @@
     /* Products */
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 24px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
     .product-card {
       background: var(--card-bg);
       border: 3px solid var(--ink);
       border-radius: var(--radius-lg);
-      padding: 20px;
+      padding: 22px;
       box-shadow: var(--shadow-3d);
       display: flex;
       flex-direction: column;
@@ -412,8 +414,20 @@
       font-weight: 800;
     }
 
+    .design-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: #FFF3C4;
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
     .product-title {
-      font-size: 1.3rem;
+      font-size: 1.35rem;
       margin-top: 12px;
       margin-bottom: 6px;
     }
@@ -423,42 +437,18 @@
       font-size: 0.95rem;
     }
 
-    .custom-name-box {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .custom-name-box label {
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--ink);
-    }
-
-    .custom-name-box input {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 2px solid var(--ink);
-      font-family: 'Nunito', sans-serif;
-      font-weight: 700;
-      font-size: 0.95rem;
-      background: #FFFDF6;
-    }
-
     .price-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding-top: 10px;
+      padding-top: 12px;
       border-top: 2px dashed var(--border);
     }
 
     .price {
       font-family: 'Fredoka', sans-serif;
-      font-size: 1.35rem;
+      font-size: 1.4rem;
       font-weight: 700;
       color: var(--green-forest);
     }
@@ -737,9 +727,9 @@
           <a href="#suport-comenzi" class="btn-3d btn-light">Suport comenzi</a>
         </div>
         <div class="highlights">
-          <span class="highlight-chip">📖 Carte ilustrată</span>
-          <span class="highlight-chip">☕ Căni personalizate</span>
-          <span class="highlight-chip gift-chip">🎁 Breloc gratuit la achiziția unei cărți</span>
+          <span class="highlight-chip">📖 Carte ilustrată — 38 lei</span>
+          <span class="highlight-chip">☕ Cană cu Jderuț — 29,90 lei</span>
+          <span class="highlight-chip gift-chip">🎨 Fișe de colorat cadou la achiziția unei cărți</span>
         </div>
       </div>
     </section>
@@ -807,7 +797,7 @@
         <div class="section-head">
           <h2>Produsele disponibile</h2>
           <p>
-            La achiziția cărții „Jderuț și marea căutare”, brelocul Jderuț este oferit <strong>gratuit</strong>.
+            La achiziția cărții „Jderuț și marea căutare” primești <strong>fișe de colorat cadou</strong>.
           </p>
         </div>
 
@@ -818,64 +808,36 @@
               <div class="product-thumb book-thumb">
                 <img class="cover-full" src="Screenshot_20261129_221036_Facebook.jpg" alt="Cartea ilustrată Jderuț și marea căutare" />
               </div>
-              <span class="free-badge">🎁 Include breloc Jderuț GRATUIT</span>
+              <span class="free-badge">🎨 Include fișe de colorat CADOU</span>
               <h3 class="product-title">Cartea „Jderuț și marea căutare”</h3>
               <p class="product-desc">
-                Cartea ilustrată pentru copii scrisă de Tina Stănescu. Primești gratuit un breloc „Jderuț” la fiecare carte comandată.
+                Cartea ilustrată pentru copii scrisă de Tina Stănescu. Primești fișe de colorat cadou la achiziția cărții.
               </p>
             </div>
             <div class="price-row">
-              <span class="price">49 RON</span>
-              <button type="button" class="btn-3d btn-primary" onclick="selectProductForOrder('Cartea „Jderuț și marea căutare” + Breloc GRATUIT (49 RON)')">
+              <span class="price">38 lei</span>
+              <button type="button" class="btn-3d btn-primary" onclick="selectProductForOrder('Cartea „Jderuț și marea căutare” + Fișe de colorat CADOU (38 lei)')">
                 Comandă cartea
               </button>
             </div>
           </article>
 
-          <!-- Product 2: Personalized Mug -->
+          <!-- Product 2: Mug with Jderuț only -->
           <article class="product-card">
             <div>
               <div class="product-thumb">
-                <img src="FB_IMG_1795983000858.jpg" alt="Căni personalizate Jderuț" />
+                <img src="FB_IMG_1795983000858.jpg" alt="Cană personalizată doar cu Jderuț" />
               </div>
-              <h3 class="product-title">Căni personalizate „Jderuț”</h3>
+              <span class="design-badge">🐾 Personalizată doar cu Jderuț</span>
+              <h3 class="product-title">Cană „Jderuț”</h3>
               <p class="product-desc">
-                Cană cu personajul Jderuț, personalizabilă cu numele copilului.
+                Cană cu ilustrația personajului Jderuț (model standard cu Jderuț, fără nume propriu).
               </p>
-              <div class="custom-name-box">
-                <label for="mugChildName">Numele copilului pentru personalizare:</label>
-                <input
-                  type="text"
-                  id="mugChildName"
-                  placeholder="Ex: Matei, Sofia, Lucas..."
-                  oninput="syncOrderMessage()"
-                />
-              </div>
             </div>
             <div class="price-row">
-              <span class="price">39 RON</span>
-              <button type="button" class="btn-3d btn-green" onclick="selectProductForOrder('Cană personalizată „Jderuț” (39 RON)')">
+              <span class="price">29,90 lei</span>
+              <button type="button" class="btn-3d btn-green" onclick="selectProductForOrder('Cană „Jderuț” (29,90 lei)')">
                 Comandă cana
-              </button>
-            </div>
-          </article>
-
-          <!-- Product 3: Keychain (Free with Book) -->
-          <article class="product-card">
-            <div>
-              <div class="product-thumb">
-                <img src="IMG-20261130-WA0002.jpg" alt="Breloc Jderuț — gratuit la achiziția unei cărți" />
-              </div>
-              <span class="free-badge">🎁 GRATUIT la achiziția unei cărți</span>
-              <h3 class="product-title">Brelocuri „Jderuț”</h3>
-              <p class="product-desc">
-                Breloc cu coperta „Jderuț și marea căutare”, oferit <strong>gratuit</strong> la achiziția cărții.
-              </p>
-            </div>
-            <div class="price-row">
-              <span class="price">GRATUIT la carte</span>
-              <button type="button" class="btn-3d btn-teal" onclick="selectProductForOrder('Cartea „Jderuț și marea căutare” + Breloc GRATUIT (49 RON)')">
-                Ia cartea + breloc
               </button>
             </div>
           </article>
@@ -919,7 +881,7 @@
             <div class="gallery-body">
               <h3>Ideea 3: Cadou complet de sărbători</h3>
               <p class="gallery-caption">
-                O idee de cadou de sezon alături de dulciuri și mici surprize, completată de brelocul „Jderuț” gratuit.
+                O idee de cadou de sezon alături de dulciuri și mici surprize, completată de fișe de colorat cadou la carte.
               </p>
             </div>
           </article>
@@ -965,8 +927,8 @@
             <div class="field">
               <label for="orderProduct">Produsul dorit</label>
               <select id="orderProduct" onchange="syncOrderMessage()">
-                <option value="Cartea „Jderuț și marea căutare” + Breloc GRATUIT (49 RON)">Cartea „Jderuț și marea căutare” + Breloc GRATUIT — 49 RON</option>
-                <option value="Cană personalizată „Jderuț” (39 RON)">Cană personalizată „Jderuț” — 39 RON</option>
+                <option value="Cartea „Jderuț și marea căutare” + Fișe de colorat CADOU (38 lei)">Cartea „Jderuț și marea căutare” + Fișe de colorat CADOU — 38 lei</option>
+                <option value="Cană „Jderuț” (29,90 lei)">Cană „Jderuț” (doar cu Jderuț) — 29,90 lei</option>
               </select>
             </div>
 
@@ -986,8 +948,8 @@
             </div>
 
             <div class="field full">
-              <label for="orderNotes">Detalii suplimentare (nume copil pe cană, observații)</label>
-              <textarea id="orderNotes" rows="2" placeholder="Scrie aici numele pentru cană sau alte detalii..." oninput="syncOrderMessage()"></textarea>
+              <label for="orderNotes">Observații suplimentare</label>
+              <textarea id="orderNotes" rows="2" placeholder="Scrie aici eventuale observații privind comanda..." oninput="syncOrderMessage()"></textarea>
             </div>
           </div>
 
@@ -1031,12 +993,11 @@
             </div>
 
             <div class="terms-item">
-              <h3>1. Produse, ofertă breloc gratuit și personalizare</h3>
+              <h3>1. Produse și fișe de colorat cadou</h3>
               <p>
                 Prin intermediul acestei pagini sunt prezentate cartea pentru copii „Jderuț și marea căutare”
-                (autoare Tina Stănescu), brelocurile „Jderuț” oferite gratuit la achiziția cărții și cănile
-                personalizate cu numele copilului. Pentru produsele personalizate, cumpărătorul răspunde de
-                corectitudinea numelui transmis.
+                (autoare Tina Stănescu, preț 38 lei), însoțită de fișe de colorat oferite cadou la achiziția
+                cărții, precum și cana cu modelul „Jderuț” (preț 29,90 lei, fără nume propriu).
               </p>
             </div>
 
@@ -1052,7 +1013,7 @@
             <div class="terms-item">
               <h3>3. Datele transmise la comandă</h3>
               <p>
-                Numele, localitatea și detaliile de personalizare introduse în formular sunt folosite exclusiv
+                Numele, localitatea și observațiile introduse în formular sunt folosite exclusiv
                 pentru redactarea mesajului de comandă și comunicarea privind solicitarea ta.
               </p>
             </div>
@@ -1162,20 +1123,14 @@
       const qty = document.getElementById('orderQty').value || '1';
       const name = document.getElementById('orderName').value.trim() || '[Numele tău]';
       const city = document.getElementById('orderCity').value.trim() || '[Localitate / Județ]';
-      const mugName = document.getElementById('mugChildName')?.value.trim() || '';
-      const notes = document.getElementById('orderNotes').value.trim();
-
-      const combinedNotes = [
-        mugName ? `Nume pe cană: ${mugName}` : '',
-        notes
-      ].filter(Boolean).join(' | ') || '-';
+      const notes = document.getElementById('orderNotes').value.trim() || '-';
 
       return [
         `Bună! Doresc informații / comandă pentru: ${product}`,
         `Cantitate: ${qty}`,
         `Nume: ${name}`,
         `Localitate: ${city}`,
-        `Detalii: ${combinedNotes}`
+        `Observații: ${notes}`
       ].join('\n');
     }
 
